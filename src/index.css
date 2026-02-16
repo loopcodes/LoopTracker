@@ -1,0 +1,59 @@
+@import "tailwindcss";
+@import url("https://fonts.googleapis.com/css2?family=Catamaran:wght@100..900&Family=Plus+Jakarta+Sans:wght@100..900&display=swap");
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-body: "Plus Jakarta Sans", sans-serif;
+}
+
+:root {
+  --chart-bg: #e5e7eb;
+}
+
+.dark {
+  --chart-bg: #374151;
+}
+body {
+  background-color: #1f2937; /* Tailwind gray-900 */
+}
+
+
+/* Dual-range slider thumb colors for light/dark mode */
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: black; /* light mode default */
+  border: 2px solid white;
+  box-shadow: 0 0 2px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+}
+
+.dark input[type="range"]::-webkit-slider-thumb {
+  background: white; /* dark mode */
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: black; /* light mode default */
+  border: 2px solid white;
+  box-shadow: 0 0 2px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+}
+
+.dark input[type="range"]::-moz-range-thumb {
+  background: white; /* dark mode */
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
